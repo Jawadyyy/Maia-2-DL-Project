@@ -1,0 +1,169 @@
+% GCR submission packet: cover, work distribution, parts (a) and (b), links, then the named manuscript.
+% Fill in \groupno and \manuscriptid, then rebuild.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,graphicx,pdfpages}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\groupno}{\underline{\hspace{1.5cm}}}
+\newcommand{\manuscriptid}{(to be added after submission)}
+\newcommand{\submitdate}{(to be added after submission)}
+
+\begin{document}
+
+% ---------------- Cover ----------------
+\begin{titlepage}
+\centering
+{\large Air University, Islamabad\par Department of Computer Science\par}
+\vspace{1.5cm}
+{\Large\bfseries Deep Learning (CS-455)\par}
+\vspace{0.3cm}
+{\Large Assignment 3: Research Manuscript and Journal Submission\par}
+\vspace{1.5cm}
+{\LARGE\bfseries Reproducing Maia-2: An Independent Evaluation of\\[2pt] Skill-Aware Human Move Prediction in Chess\par}
+\vspace{1.5cm}
+{\large Group No.\ \groupno\par}
+\vspace{0.8cm}
+\begin{tabular}{ll}
+\toprule
+Name & Roll No. \\
+\midrule
+Jawad Mansoor (corresponding author) & 232414 \\
+Sardar Muhammad Ali Khan & 232967 \\
+Muhammad Waqas Siddique & 232441 \\
+\bottomrule
+\end{tabular}
+\vspace{1.5cm}
+
+\begin{tabular}{ll}
+Target journal & IEEE Transactions on Games (short paper) \\
+Submission system & ScholarOne Manuscripts \\
+Manuscript ID & \manuscriptid \\
+Submitted on & \submitdate \\
+\end{tabular}
+\vfill
+{\large Fall 2026\par}
+\end{titlepage}
+
+% ---------------- Work distribution ----------------
+\section*{Work Distribution}
+\begin{tabularx}{\textwidth}{Xl}
+\toprule
+Task & Member \\
+\midrule
+Choosing the paper to reproduce (Assignment 2) and the journal (Assignment 3) & Sardar Muhammad Ali Khan \\
+Running the Colab notebook and experiments & Muhammad Waqas Siddique \\
+Results analysis (tables, figures, statistical tests) & Jawad Mansoor \\
+Literature review & Muhammad Waqas Siddique \\
+Writing the manuscript sections & Sardar Muhammad Ali Khan \\
+Formatting in the IEEE template & Jawad Mansoor \\
+ScholarOne account and journal submission & Jawad Mansoor \\
+Proofreading and checking & All members \\
+\bottomrule
+\end{tabularx}
+
+The same distribution appears as the ``Author Contributions'' section of the attached manuscript.
+It is left out of the copy submitted to the journal, because IEEE Transactions on Games uses double-anonymous review.
+
+\section*{Where each part of the assignment is}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Part & Location \\
+\midrule
+(a) Venue analysis & Section A of this packet \\
+(b) Format analysis & Section B of this packet \\
+(c) Literature analysis & Manuscript, Section II (Related Work) and Table I \\
+(d) Method and results & Manuscript, Sections III and IV \\
+(e) Strengths, limitations and ethics & Manuscript, Section V (Discussion) \\
+(f) Manuscript in the official template & Attached at the end (IEEEtran journal class) \\
+\bottomrule
+\end{tabularx}
+
+% ---------------- (a) Venue analysis ----------------
+\clearpage
+\section*{A. Venue Analysis}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Item & Value \\
+\midrule
+Venue & IEEE Transactions on Games (formerly IEEE Transactions on Computational Intelligence and AI in Games) \\
+Publisher & IEEE, Computational Intelligence Society \\
+ISSN / E-ISSN & 2475-1502 / 2475-1510 \\
+Article type & Short paper (new results or experiments on previously published work) \\
+Scope & All scientific, technical and engineering aspects of games, including AI for games and player modelling; replication papers are welcome \\
+Submission fee & None (over-length page charge applies only after acceptance) \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Indexing verification (Scopus Sources)}
+Source page: \url{https://www.scopus.com/sourceid/21101013582}, checked on 30 November 2026.
+\begin{itemize}
+\item Coverage: 2018 to 2026 (active).
+\item CiteScore 2025: 5.7 (1,729 citations / 306 documents, 2022--2025); SJR 2025: 0.551; SNIP 2025: 1.456.
+\item Rank: Electrical and Electronic Engineering, \#285 of 1,030 (72nd percentile).
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{../evidence/scopus_ieee_tog.png}\\[2pt]
+{\small Fig.\ A1. Scopus source page for IEEE Transactions on Games.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{../evidence/scopus_ieee_tog_citescore_rank.png}\\[2pt]
+{\small Fig.\ A2. CiteScore 2025 and subject-area rank.}
+\end{center}
+
+\subsection*{Why this venue}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Venue considered & Decision \\
+\midrule
+IEEE Transactions on Games & \textbf{Selected.} Scopus-indexed, game-AI scope matches chess move prediction, accepts short replication papers, no submission fee. \\
+ICGA Journal (SAGE) & Rejected. Best topical fit, but Scopus shows coverage discontinued (sourceid 4500151521). \\
+Entertainment Computing (Elsevier) & Backup. Scopus-indexed (CiteScore 5.1) but broader scope than game AI. \\
+NeurIPS & Rejected. Venue of the original paper, but the 2026 deadline has passed and it targets new methods, not reproductions. \\
+\bottomrule
+\end{tabularx}
+
+% ---------------- (b) Format analysis ----------------
+\clearpage
+\section*{B. Format Analysis}
+Rules taken from the official submission guidelines (\url{https://transactions.games/submit/submission-guidelines}).
+
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Requirement & Journal rule & How we followed it \\
+\midrule
+Length & Short paper: at most 6 pages in two-column IEEE format, references included & 5 pages \\
+Template & IEEE Transactions template (IEEEtran \LaTeX{} or Word) & IEEEtran \texttt{journal} class \\
+Review & Double-anonymous: no names, affiliations, funding statements; anonymous code links & Separate anonymous build; code linked through anonymous.4open.science \\
+Abstract & 150--200 words, one paragraph, no references or abbreviations & 181 words \\
+Keywords & 2--5 keywords & 5 keywords \\
+References & IEEE style & IEEEtran.bst, 21 references \\
+Cover letter & State article type and that the work is not published or under review elsewhere & Written in the ScholarOne cover-letter field \\
+Prior publication & Must not be published or under review elsewhere & Course report is not a publication \\
+AI use & IEEE policy: disclose AI-generated content in the acknowledgments & Disclosure in the Acknowledgment \\
+\bottomrule
+\end{tabularx}
+
+\section*{Links}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Item & Link \\
+\midrule
+Author guidelines & \url{https://transactions.games/submit/submission-guidelines} \\
+Template & \url{https://ieeeauthorcenter.ieee.org} (IEEEtran, also \url{https://ctan.org/pkg/ieeetran}) \\
+Submission system & \url{https://mc.manuscriptcentral.com/tg-ieee} \\
+Code repository & \url{https://github.com/Jawadyyy/Maia-2-DL-Project} \\
+Anonymised repository (for reviewers) & \url{https://anonymous.4open.science/r/Maia-2-DL-Project-9F7F/} \\
+\bottomrule
+\end{tabularx}
+
+The submission screenshot and confirmation e-mail, the exact PDF uploaded to ScholarOne and the editable \LaTeX{} source are in the accompanying evidence ZIP.
+
+% ---------------- Manuscript ----------------
+\includepdf[pages=-]{../Maia2_Reproduction_IEEE-ToG_named.pdf}
+
+\end{document}
