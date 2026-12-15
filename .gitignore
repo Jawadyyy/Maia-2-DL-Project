@@ -11,3 +11,7 @@ __pycache__/
 code_results/
 *.zip
 ~$*
+
+# Drive download of the enhanced run (1.8 GB, model weights)
+download/
+*.pt

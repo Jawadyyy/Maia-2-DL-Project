@@ -1,0 +1,73 @@
+{
+  "gpu": "Tesla T4",
+  "gpu_memory_gb": 15.6,
+  "mixed_precision": "float16",
+  "cpu_count": 2,
+  "ram_gb": 13.6,
+  "free_disk_gb": 118.5,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "cuda": "13.0",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "maia2": "0.11.0",
+    "chess": "1.11.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2",
+    "gradio": "6.30.0",
+    "reportlab": "5.1.0",
+    "einops": "0.8.2"
+  },
+  "maia2_commit": "67bee6ce7e2f264344fe6d2026a2e18c76a82efa",
+  "colab": true,
+  "smoke_test": false,
+  "configuration": {
+    "seed": 42,
+    "months": [
+      "2024-01",
+      "2024-04",
+      "2024-07",
+      "2024-10"
+    ],
+    "mb_per_month": 48,
+    "max_positions": 3600000,
+    "max_games": 80000,
+    "max_download_min": 12,
+    "min_free_disk_gb": 4,
+    "val_fraction": 0.05,
+    "max_val_positions": 60000,
+    "first_n_moves": 10,
+    "max_ply": 300,
+    "clock_threshold": 30,
+    "batch": 2048,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "warmup": 0.05,
+    "ema_decay": 0.999,
+    "patience": 6,
+    "evals_per_run": 20,
+    "checkpoint_minutes": 8,
+    "pilot_lrs": [
+      3e-05,
+      0.0001,
+      0.0003
+    ],
+    "backbone_lr_mult": 0.3,
+    "label_smoothing": 0.05,
+    "scratch_lr": 0.0005,
+    "scratch_batch": 1024,
+    "bootstrap": 2000,
+    "alpha": 0.05
+  },
+  "time_plan_minutes": {
+    "TOTAL": 195,
+    "DATA": 32,
+    "PILOT_EACH": 1.6,
+    "FINETUNE": 60,
+    "SCRATCH": 28,
+    "RESERVE": 22
+  }
+}

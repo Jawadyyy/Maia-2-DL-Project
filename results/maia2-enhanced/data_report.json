@@ -1,0 +1,218 @@
+{
+  "sources": {
+    "Official example PGN": {
+      "reasons": {
+        "no usable position left": 65,
+        "not Rapid": 24153,
+        "bot account": 2
+      },
+      "speed": {
+        "Rapid": 4043,
+        "Bullet": 9453,
+        "Blitz": 13252,
+        "Classical": 865,
+        "UltraBullet": 497,
+        "Correspondence": 86
+      },
+      "missing": {
+        "WhiteElo": 0,
+        "BlackElo": 0,
+        "TimeControl": 0,
+        "Result": 9,
+        "UTCDate": 0,
+        "Site": 0
+      },
+      "checks": {
+        "raw games": 28196,
+        "games passing official filter": 4041,
+        "positions after opening/ply rules": 228388,
+        "positions removed: 30 s or less on the clock": 5074,
+        "positions kept": 223314
+      },
+      "stopped_by": "end of file",
+      "date_range": [
+        "2018.04.30",
+        "2018.04.30"
+      ],
+      "bytes": 66227796,
+      "sha256": "40907a6356fa02c644d307b7090b093b6e0138f8b197b4eae79a932907c3a106",
+      "url": "https://drive.google.com/uc?id=1XBeuhB17z50mFK4tDvPG9rQRbxLSzNqB"
+    },
+    "Lichess 2024-01": {
+      "reasons": {
+        "not Rapid": 122424,
+        "no usable position left": 301,
+        "not rated": 392,
+        "bot account": 70
+      },
+      "speed": {
+        "Blitz": 66900,
+        "Bullet": 53554,
+        "Rapid": 17031,
+        "Classical": 678,
+        "UltraBullet": 1437,
+        "Correspondence": 143
+      },
+      "missing": {
+        "WhiteElo": 0,
+        "BlackElo": 0,
+        "TimeControl": 0,
+        "Result": 0,
+        "UTCDate": 0,
+        "Site": 0
+      },
+      "checks": {
+        "raw games": 139743,
+        "games passing official filter": 16857,
+        "positions after opening/ply rules": 930993,
+        "positions removed: 30 s or less on the clock": 16811,
+        "positions kept": 914182
+      },
+      "stopped_by": "position limit",
+      "date_range": [
+        "2024.01.01",
+        "2024.01.01"
+      ],
+      "bytes": 48000000,
+      "sha256": "7a62ea777dc4de255d2e272a8f1501adc34cb38b77383f0938ec1340a31ce189",
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2024-01.pgn.zst"
+    },
+    "Lichess 2024-04": {
+      "reasons": {
+        "not Rapid": 112078,
+        "not rated": 687,
+        "no usable position left": 260,
+        "bot account": 48
+      },
+      "speed": {
+        "Bullet": 48226,
+        "Blitz": 62569,
+        "Rapid": 16990,
+        "Classical": 618,
+        "Correspondence": 128,
+        "UltraBullet": 970
+      },
+      "missing": {
+        "WhiteElo": 0,
+        "BlackElo": 0,
+        "TimeControl": 0,
+        "Result": 3,
+        "UTCDate": 0,
+        "Site": 0
+      },
+      "checks": {
+        "raw games": 129501,
+        "games passing official filter": 16688,
+        "positions after opening/ply rules": 933869,
+        "positions removed: 30 s or less on the clock": 18115,
+        "positions kept": 915754
+      },
+      "stopped_by": "position limit",
+      "date_range": [
+        "2024.04.01",
+        "2024.04.01"
+      ],
+      "bytes": 48000000,
+      "sha256": "800103e6b8b416b96b9912a507a6c77c174c3e5572e760135329d088d05aacdd",
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2024-04.pgn.zst"
+    },
+    "Lichess 2024-07": {
+      "reasons": {
+        "not Rapid": 111146,
+        "not rated": 777,
+        "no usable position left": 335,
+        "bot account": 76
+      },
+      "speed": {
+        "Bullet": 48558,
+        "Blitz": 61399,
+        "Rapid": 17264,
+        "Classical": 673,
+        "Correspondence": 107,
+        "UltraBullet": 1012
+      },
+      "missing": {
+        "WhiteElo": 0,
+        "BlackElo": 0,
+        "TimeControl": 0,
+        "Result": 5,
+        "UTCDate": 0,
+        "Site": 0
+      },
+      "checks": {
+        "raw games": 129013,
+        "games passing official filter": 17014,
+        "positions after opening/ply rules": 936754,
+        "positions removed: 30 s or less on the clock": 18123,
+        "positions kept": 918631
+      },
+      "stopped_by": "position limit",
+      "date_range": [
+        "2024.07.01",
+        "2024.07.01"
+      ],
+      "bytes": 48000000,
+      "sha256": "a94577ca000feff3fe9e04ef6123fe3a58e231ce7adf0fb9f9673c4462661e55",
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2024-07.pgn.zst"
+    },
+    "Lichess 2024-10": {
+      "reasons": {
+        "not Rapid": 108223,
+        "no usable position left": 362,
+        "not rated": 737,
+        "bot account": 67
+      },
+      "speed": {
+        "Blitz": 59630,
+        "Rapid": 17166,
+        "Bullet": 47785,
+        "Classical": 589,
+        "UltraBullet": 712,
+        "Correspondence": 102
+      },
+      "missing": {
+        "WhiteElo": 0,
+        "BlackElo": 0,
+        "TimeControl": 0,
+        "Result": 4,
+        "UTCDate": 0,
+        "Site": 0
+      },
+      "checks": {
+        "raw games": 125984,
+        "games passing official filter": 16957,
+        "positions after opening/ply rules": 939857,
+        "positions removed: 30 s or less on the clock": 18495,
+        "positions kept": 921362
+      },
+      "stopped_by": "position limit",
+      "date_range": [
+        "2024.10.01",
+        "2024.10.01"
+      ],
+      "bytes": 48000000,
+      "sha256": "7594cc5a511df6f22942b7d21c6a29c6579ad4e00d8f86c8238aeb9636d20f0d",
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2024-10.pgn.zst"
+    }
+  },
+  "split": {
+    "train_games": 66969,
+    "train_positions": 3702871,
+    "validation_games": 1082,
+    "validation_positions": 59996,
+    "test_games": 1898,
+    "test_positions": 106740,
+    "train_validation_game_overlap": 0,
+    "train_test_game_overlap": 0,
+    "training_positions_removed_because_in_test": 7780,
+    "validation_positions_also_seen_in_training": 1488,
+    "validation_unseen_by_checkpoint": true,
+    "example_pgn_audit": {
+      "checked": true,
+      "compared": 724,
+      "found": 724
+    },
+    "seed": 42
+  },
+  "encoding_positions_verified": 1500
+}

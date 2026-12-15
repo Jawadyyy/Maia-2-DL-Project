@@ -1,0 +1,7 @@
+Model,Skilled,Advanced,Master,Macro Avg
+Original paper (Table 1),51.72,54.15,53.87,53.25
+"Released checkpoint, Assignment 2 run",51.98,54.44,54.16,53.53
+"Released checkpoint, this run",51.975,54.442,54.162,53.526
+"Scratch-trained, Assignment 2",18.234,17.383,17.431,17.683
+"Scratch-trained, new recipe (ours)",40.189,39.428,37.502,39.039
+Enhanced model: fine-tuned (ours),52.031,54.397,54.138,53.522

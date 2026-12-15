@@ -1,0 +1,97 @@
+{
+  "Data cleaning and encoding": {
+    "status": "completed",
+    "minutes": 25.6,
+    "note": ""
+  },
+  "Encoding check against official code": {
+    "status": "completed",
+    "minutes": 0.03,
+    "note": ""
+  },
+  "Example PGN provenance audit": {
+    "status": "completed",
+    "minutes": 0.01,
+    "note": ""
+  },
+  "Encode the official test set": {
+    "status": "completed",
+    "minutes": 0.41,
+    "note": ""
+  },
+  "Experiment 1: baseline on the test set": {
+    "status": "completed",
+    "minutes": 0.36,
+    "note": ""
+  },
+  "Check against official inference code": {
+    "status": "completed",
+    "minutes": 0.04,
+    "note": ""
+  },
+  "Comparison with Assignment 2 predictions": {
+    "status": "completed",
+    "minutes": 0.01,
+    "note": ""
+  },
+  "Load Assignment 2 scratch predictions": {
+    "status": "completed",
+    "minutes": 0.0,
+    "note": ""
+  },
+  "Experiment 2a: pilot runs": {
+    "status": "completed",
+    "minutes": 10.67,
+    "note": ""
+  },
+  "Experiment 2b: enhanced fine-tuning": {
+    "status": "completed",
+    "minutes": 37.38,
+    "note": ""
+  },
+  "Experiment 2c: new scratch training": {
+    "status": "completed",
+    "minutes": 27.23,
+    "note": ""
+  },
+  "Experiment 3: enhanced model on the test set": {
+    "status": "completed",
+    "minutes": 0.38,
+    "note": ""
+  },
+  "Ablation A: official checkpoint, skill-blind": {
+    "status": "completed",
+    "minutes": 0.39,
+    "note": ""
+  },
+  "Ablation A: enhanced model, skill-blind": {
+    "status": "completed",
+    "minutes": 0.37,
+    "note": ""
+  },
+  "Ablation D: new scratch model on the test set": {
+    "status": "completed",
+    "minutes": 0.38,
+    "note": ""
+  },
+  "Experiment 4: statistical tests": {
+    "status": "completed",
+    "minutes": 0.02,
+    "note": ""
+  },
+  "Ablation C: wrong-rating matrix": {
+    "status": "loaded",
+    "minutes": 0.46,
+    "note": "finished in an earlier session"
+  },
+  "PDF report": {
+    "status": "completed",
+    "minutes": 0.09,
+    "note": ""
+  },
+  "Experiment 6: chess application": {
+    "status": "completed",
+    "minutes": 0.02,
+    "note": ""
+  }
+}
