@@ -29,7 +29,7 @@ It adds the items of the project brief that the report does not state explicitly
 the comparison table in the required format with precision, recall, F1, training and inference time (Activity~5),
 the discussion of whether each limitation was addressed (Activity~6), and the contribution statement (Deliverable~9).
 Every number comes from the saved outputs of the full run of 13 December 2026 (configuration fingerprint \texttt{d7e77c4449}, one NVIDIA T4)
-or from our Assignment~2 outputs. Precision, recall and F1 were computed for this addendum from the saved test predictions
+or from our Assignment~2 outputs; Section~5 uses a second full run of 16 December 2026. Precision, recall and F1 were computed for this addendum from the saved test predictions
 by \texttt{addendum\_metrics.py}.
 
 \section*{1. Limitations of Maia-2, with evidence}
@@ -151,10 +151,10 @@ The released checkpoint (ECE 3.05\%) is over-confident; the fine-tuned model (EC
 \toprule
 Limitation & Addressed? & Evidence \\
 \midrule
-L1 Over-confidence & Yes & ECE 3.05\% $\to$ 0.80\% with the same accuracy (Fig.~1). No confidence interval was computed for ECE. \\
+L1 Over-confidence & Yes, but not only by fine-tuning & ECE 3.05\% $\to$ 0.80\% with the same accuracy (Fig.~1). Temperature scaling of the released checkpoint reaches 1.05\%, not significantly different (Section~5, Exp.~7) \\
 L2 Training cost & Yes & 6.2--6.9$\times$ more training positions per minute than the official trainer on the same GPU type \\
-L3 Weak scratch training & Yes, with a caveat & 17.68\% $\to$ 39.04\% top-1, 6.37\% $\to$ 33.36\% macro-F1; more data and a new recipe at the same time \\
-L4 Unequal rating groups & No & Weakest bands unchanged: 1000--1099 48.11\% $\to$ 48.28\%, 1100--1199 50.18\% $\to$ 50.00\% \\
+L3 Weak scratch training & Yes & 17.68\% $\to$ 39.04\% top-1, 6.37\% $\to$ 33.36\% macro-F1. About a quarter of the gain is due to the recipe, the rest to more data (Exp.~8) \\
+L4 Unequal rating groups & No & Weakest bands unchanged: 1000--1099 48.11\% $\to$ 48.28\%, 1100--1199 50.18\% $\to$ 50.00\%. Even fine-tuning only on these players does not help (Exp.~9) \\
 L5 Openings & In the application only & The book removes absurd opening moves in play; not evaluated with numbers \\
 L6 Constant learning rate & No accuracy gain & Fine-tuning improved validation cross-entropy only slightly (1.4307 $\to$ 1.4295) and test top-1, F1 and cross-entropy did not change significantly \\
 \bottomrule
@@ -163,23 +163,76 @@ L6 Constant learning rate & No accuracy gain & Fine-tuning improved validation c
 \textbf{Why the fine-tuning did not raise accuracy.} The released checkpoint was trained on 9.15 billion positions; we can add a few million, and our new games are from 2024 while the test games are from 2019.
 Early stopping chose the weights after only 346 steps, so the model barely moved from the checkpoint.
 
-\textbf{Remaining limitations and future work.} One random seed per configuration; short pilot runs; the scratch experiment mixes data and recipe and needs an ablation that trains our recipe on the 223,314 Assignment~2 positions only;
-the opening book should be evaluated on held-out opening positions; inference time was taken from stage timings, not from a dedicated per-position benchmark.
+\section*{5. Extra experiments and a second full run}
+After the first run we ran the complete notebook a second time on our own Colab account (16 December 2026, one T4, same configuration fingerprint \texttt{d7e77c4449}),
+with three new experiments appended as Section~16 (\texttt{notebooks/maia2\_enhanced\_project\_v2.ipynb}, executed with all outputs).
+Every stage, including data download, pilots and both trainings, was recomputed from the beginning (113 min, plus 14 min for the new experiments).
 
-\section*{5. Contribution statement}
+\textbf{Reproducibility.} The second run gives the same conclusions: fine-tuned 53.52\% (first run 53.52\%), new scratch model 39.30\% (39.04\%), fine-tuned ECE 0.81\% (0.80\%),
+best fine-tuning weights after 395 steps (346). The pilots again chose label smoothing; this time with a lower backbone learning rate (factor 0.3 instead of 1.0).
+The three experiments below use the models of the second run.
+
+\noindent\begin{minipage}{\textwidth}
+\textbf{Table 3. Experiment 7: temperature scaling versus fine-tuning (official test set).}\\[3pt]
+\begin{tabularx}{\textwidth}{@{}Yp{2.0cm}p{2.0cm}p{2.0cm}p{3.6cm}@{}}
+\toprule
+Model & Temperature & Top-1 (macro) & Cross-entropy & ECE (95\% interval) \\
+\midrule
+Released checkpoint & 1 & 53.53\% & 1.413 & 3.05\% (2.74--3.36) \\
+Released checkpoint + temperature scaling & 1.07 & 53.53\% & 1.410 & \textbf{1.05\%} (0.85--1.39) \\
+Fine-tuned & 1 & 53.52\% & 1.411 & \textbf{0.81\%} (0.64--1.16) \\
+Fine-tuned + temperature scaling & 0.95 & 53.52\% & 1.409 & 1.00\% (0.81--1.33) \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+One number, the temperature, was fitted on the 2024 validation games to minimise cross-entropy; dividing the logits by it cannot change the top-1 move.
+It removes most of the over-confidence of the released checkpoint ($-1.96$ points of ECE, interval $-2.21$ to $-1.66$).
+The fine-tuned model is still slightly better calibrated, but the difference ($0.21$ points, interval $-0.20$ to $+0.63$) is not significant.
+\textbf{Conclusion:} the calibration gain of fine-tuning is real, but almost all of it is also available from a one-parameter correction that needs no training.
+
+\noindent\begin{minipage}{\textwidth}
+\textbf{Table 4. Experiment 8: separating the effect of the training recipe from the effect of more data.}\\[3pt]
+\begin{tabularx}{\textwidth}{@{}Yp{3.3cm}p{2.4cm}p{1.9cm}p{1.6cm}@{}}
+\toprule
+Scratch model & Data & Training & Top-1 (macro) & Cross-entropy \\
+\midrule
+Official trainer (Assignment 2) & 223,314 positions, 3 epochs & 18.7 min & 17.68\% & 3.255 \\
+Our recipe, same data & same data, 3 epochs & 5.2 min & 23.16\% & 2.868 \\
+Our recipe, more data (second run) & 3.70M positions, 1.71 epochs & 28.0 min & 39.30\% & 2.036 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\emph{Recipe effect} (same data): $+5.47$ points, 95\% game-level interval $+5.03$ to $+5.90$, McNemar $p<10^{-10}$, in 3.6$\times$ less time (including validation).
+\emph{Data effect} (same recipe): $+16.14$ points ($+15.66$ to $+16.63$).
+About a quarter of the total gain of $+21.6$ points comes from the recipe and three quarters from the larger data set.
+Positions that also occur in the test set were removed from training, so the ``same data'' run saw 668,672 instead of 669,942 positions.
+
+\textbf{Experiment 9: fine-tuning only on players below 1200.} The released checkpoint was fine-tuned on the 609,623 training positions of the two weakest bands,
+with the best weights chosen on 12,061 validation positions of the same bands. Validation cross-entropy improved only from 1.5947 to 1.5892, at step 126, and then became worse.
+On the test set, accuracy for players below 1200 changed from 49.12\% to 49.20\% ($+0.08$ points, interval $-0.15$ to $+0.29$, McNemar $p=0.52$);
+other players were unaffected ($+0.01$ for 1200--1999, $+0.02$ for 2000 and above).
+\textbf{Conclusion:} even targeted training does not help weak players. Their lower accuracy is most likely due to less consistent play, which makes their moves harder to predict, rather than to a lack of training data.
+
+\textbf{Remaining limitations and future work.} Each configuration was trained once per run (two runs in total, not a seed study); short pilot runs;
+the opening book should be evaluated on held-out opening positions; inference time was taken from stage timings, not from a dedicated per-position benchmark;
+precision, recall and F1 were computed for the first run only.
+
+\section*{6. Contribution statement}
 \begin{tabularx}{\textwidth}{@{}p{4.3cm}Y@{}}
 \toprule
 Member & Contribution to the lab project \\
 \midrule
 Muhammad Waqas Siddique & Designed and ran the enhanced notebook: data pipeline, pilot runs, fine-tuning, new scratch training, ablations, statistical tests, the chess application and the automatic report \\
-Jawad Mansoor & Checked the run outputs against the notebook, computed precision, recall and F1, built the comparison tables, wrote the limitation analysis and this addendum, organised the repository \\
+Jawad Mansoor & Checked the run outputs against the notebook, computed precision, recall and F1, built the comparison tables, wrote the limitation analysis and this addendum, added and ran the extra experiments and the second full run (Section~5), organised the repository \\
 Sardar Muhammad Ali Khan & \sardarcontrib \\
 \bottomrule
 \end{tabularx}
 
-\textbf{Use of AI tools.} Claude (Anthropic) was used to write the metric script and to draft the text of this addendum. All numbers were computed from the saved run outputs and checked by the authors.
+\textbf{Use of AI tools.} Claude (Anthropic) was used to write the metric script and the code of the extra experiments (notebook Section~16), and to draft the text of this addendum. All numbers were computed from the saved run outputs and checked by the authors.
 
-\section*{6. Where each deliverable is}
+\section*{7. Where each deliverable is}
 \begin{tabularx}{\textwidth}{@{}p{6.2cm}Y@{}}
 \toprule
 Deliverable (project brief) & Location \\
@@ -188,11 +241,11 @@ Deliverable (project brief) & Location \\
 2. Executed original implementation (Assignment 2) & \texttt{notebooks/maia2\_reproduction.ipynb}, \texttt{results/maia2-results-full/} \\
 3. Limitation and evidence & Section 1 of this addendum \\
 4. Improvement and justification & Section 2; report \S15; notebook \S8.1 \\
-5. Modified code / notebook & \texttt{notebooks/maia2\_enhanced\_project.ipynb} \\
-6. Comparison table & Section 3 (Tables 1 and 2) \\
+5. Modified code / notebook & \texttt{notebooks/maia2\_enhanced\_project.ipynb} (first run), \texttt{notebooks/maia2\_enhanced\_project\_v2.ipynb} (second run with Section 16) \\
+6. Comparison table & Section 3 (Tables 1 and 2) and Section 5 (Tables 3 and 4) \\
 7. Graphs, screenshots, logs, outputs & \texttt{results/maia2-enhanced/} (figures, training history, predictions, metrics) \\
 8. Project report & \texttt{docs/report/Maia2\_Enhanced\_Deep\_Learning\_Project\_Report.pdf} and this addendum \\
-9. Contribution statement & Section 5 \\
+9. Contribution statement & Section 6 \\
 10. References & Report \S26 and below \\
 \bottomrule
 \end{tabularx}
