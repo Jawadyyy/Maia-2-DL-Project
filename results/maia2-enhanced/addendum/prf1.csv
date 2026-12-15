@@ -1,0 +1,7 @@
+model,accuracy_micro,macro_precision,macro_recall,macro_f1,weighted_f1
+Released checkpoint (original),53.11,53.02,56.76,53.78,52.66
+Enhanced (fine-tuned),53.12,52.89,56.79,53.7,52.62
+"Scratch, Assignment 2 (official trainer)",17.84,12.67,6.91,6.37,14.15
+"Scratch, new recipe",39.69,37.29,32.86,33.36,38.65
+"Released checkpoint, skill-blind",52.6,52.74,56.46,53.44,52.12
+"Enhanced, skill-blind",52.52,52.49,56.48,53.28,51.99

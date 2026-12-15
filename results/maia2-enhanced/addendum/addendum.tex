@@ -1,0 +1,211 @@
+% Addendum to the Maia-2 Enhanced project report: limitations with evidence, the required
+% original-vs-improved comparison table, contribution statement. Build: tectonic addendum.tex
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,tabularx,graphicx,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\graphicspath{{../figures/}}
+
+% Fill in when the group confirms it.
+\newcommand{\sardarcontrib}{\textit{(to be confirmed by the group)}}
+
+\begin{document}
+
+{\centering
+{\Large\bfseries Maia-2 Enhanced: Project Addendum\par}
+\vspace{2pt}
+{\large Limitations, Original-versus-Improved Comparison and Contributions\par}
+\vspace{6pt}
+Deep Learning Lab Project, Fall 2026, Air University \quad|\quad Supervisor: Sir Qadeer Yaseen\par
+Jawad Mansoor (232414), Sardar Muhammad Ali Khan (232967), Muhammad Waqas Siddique (232441)\par}
+\vspace{8pt}
+
+This addendum accompanies the 20-page project report and the notebook \texttt{maia2\_enhanced\_project.ipynb}.
+It adds the items of the project brief that the report does not state explicitly: the limitations of Maia-2 with evidence (Activity~1),
+the comparison table in the required format with precision, recall, F1, training and inference time (Activity~5),
+the discussion of whether each limitation was addressed (Activity~6), and the contribution statement (Deliverable~9).
+Every number comes from the saved outputs of the full run of 13 December 2026 (configuration fingerprint \texttt{d7e77c4449}, one NVIDIA T4)
+or from our Assignment~2 outputs. Precision, recall and F1 were computed for this addendum from the saved test predictions
+by \texttt{addendum\_metrics.py}.
+
+\section*{1. Limitations of Maia-2, with evidence}
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}Yp{3.1cm}@{}}
+\toprule
+Limitation & Evidence & Source \\
+\midrule
+L1. Over-confident move probabilities &
+The released checkpoint's predicted probabilities are higher than its observed accuracy: expected calibration error (ECE) 3.05\%, with every confidence bin above 0.3 below the diagonal (Fig.~1). We recomputed 3.05\% independently from our Assignment~2 predictions. &
+Notebook \S12.3; \nolinkurl{model_metadata.json} \\
+\addlinespace
+L2. Slow official training pipeline (computational cost) &
+The official trainer processed 669,942 positions in 18.7 min on a T4 in Assignment~2, about 600 positions/s, because board encoding runs on the CPU. Training the published model took about 13 days on two A100 GPUs. &
+Assignment~2 \nolinkurl{train.log}; paper \\
+\addlinespace
+L3. Weak training from scratch at small scale &
+With the official trainer, 3 epochs on 223,314 positions reached only 17.68\% top-1 accuracy and 6.37\% macro-F1, against 53.53\% for the released checkpoint. &
+Assignment~2; Table~2 \\
+\addlinespace
+L4. Unequal rating groups &
+In the training data the largest rating band has 1.9$\times$ as many positions as the smallest. Accuracy of the released checkpoint is lowest for weak players: 48.11\% at 1000--1099 versus 54.73\% at 1800--1899. &
+Notebook \S6; \nolinkurl{accuracy_by_rating_band.csv} \\
+\addlinespace
+L5. No training on the opening &
+The first 10 plies of every game are removed from training (\texttt{first\_n\_moves = 10}). In our tests the checkpoint gave the absurd move 2.Ke2 about 15\% probability after 1.e4 e5. &
+Official config; notebook \S13.1 \\
+\addlinespace
+L6. Constant learning rate in the official trainer &
+\texttt{maia2/train.py} uses a fixed rate of $10^{-4}$ with no warm-up, decay or weight averaging. &
+Official code \\
+\bottomrule
+\end{tabularx}
+
+\section*{2. Selected limitations and implemented improvements}
+\begin{tabularx}{\textwidth}{@{}p{1.2cm}p{5.2cm}Y@{}}
+\toprule
+Limit. & Improvement (implemented in the notebook) & Justification \\
+\midrule
+L1, L6 & Fine-tune the released checkpoint for at most 60 min with warm-up, cosine decay, exponential moving average of the weights, label smoothing 0.05 and AdamW; settings chosen by 6 pilot runs on a validation set & Label smoothing and weight averaging are standard remedies for over-confident outputs and for weights that ``bounce'' under a constant learning rate \\
+\addlinespace
+L4 & Rating-balanced sampling during fine-tuning (share of the smallest band 5.8\% $\to$ 7.3\%) & Standard remedy for class imbalance (oversampling) \\
+\addlinespace
+L2, L3 & New training pipeline: board encoding on the GPU, mixed precision (float16), larger cleaned data set (3.70M training positions from the 2018 example file and four 2024 months, split by game), cosine schedule & Removes the CPU bottleneck so that far more data fits in the same GPU time \\
+\addlinespace
+L5 & Opening book in the chess application: for the first 10 plies, moves are drawn from moves really played by players of the same skill group & The network was never trained on these positions \\
+\bottomrule
+\end{tabularx}
+
+The architecture (23,297,486 parameters: residual CNN, skill-aware attention, policy, auxiliary and value heads) is unchanged in every model; only training and data differ.
+All models are evaluated on the same official test set (106,740 positions, 1,898 games, December 2019) that was never used to make a choice.
+
+\section*{3. Original versus improved: comparison tables}
+\textbf{Metrics.} Each test position is a 1,880-way classification. For single-label classification, micro precision, recall and F1 all equal accuracy,
+so we report \emph{macro} precision, recall and F1 over the 1,824 move classes that occur, where every move counts equally, and the support-weighted F1.
+Top-1 accuracy is the macro average over the three skill groups, as in the paper.
+Training time is the wall-clock time on one T4. Inference time is the wall-clock time of one full pass over the test set, including data transfer.
+
+\noindent\begin{minipage}{\textwidth}
+\textbf{Table 1. Released checkpoint (original) versus fine-tuned model (improved).}\\[3pt]
+\begin{tabularx}{\textwidth}{@{}p{4.1cm}YY@{}}
+\toprule
+Evaluation criterion & Original model (released checkpoint) & Improved model (fine-tuned) \\
+\midrule
+Architecture & Official Maia-2, 23.3M parameters & Same (unchanged) \\
+Training data & Lichess Rapid 2013--2023, 9.15B positions & Same checkpoint + 3.70M new positions \\
+Test data & Official test set, 106,740 positions & Same \\
+Top-1 accuracy (macro over groups) & 53.53\% & 53.52\% \\
+Top-3 accuracy (macro) & 81.52\% & 81.51\% \\
+Macro precision / recall & 53.02\% / 56.76\% & 52.89\% / 56.79\% \\
+Macro F1 / weighted F1 & 53.78\% / 52.66\% & 53.70\% / 52.62\% \\
+Cross-entropy (macro) & 1.413 & 1.413 \\
+Calibration error (ECE) & 3.05\% & \textbf{0.80\%} \\
+Training time & about 13 days, 2$\times$A100 (reported by the authors) & 37.4 min on 1 T4 (best weights after 346 steps, 2.8 min) \\
+Inference time (full test pass) & 0.36 min (about 0.20 ms per position) & 0.38 min (about 0.21 ms per position) \\
+GPU memory during training & not reported & 4.1 GB \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+Enhanced minus original, with 95\% game-level bootstrap intervals (1,000 resamples): top-1 accuracy $-0.00$ (from $-0.13$ to $+0.12$) points, McNemar $p=0.84$;
+macro-F1 $-0.08$ ($-0.24$ to $+0.07$); macro precision $-0.14$ ($-0.34$ to $+0.01$); macro recall $+0.04$ ($-0.13$ to $+0.21$).
+None of these intervals excludes zero.
+
+\noindent\begin{minipage}{\textwidth}
+\textbf{Table 2. Training from scratch: official trainer (original, Assignment 2) versus our recipe (improved).}\\[3pt]
+\begin{tabularx}{\textwidth}{@{}p{4.1cm}YY@{}}
+\toprule
+Evaluation criterion & Original (official trainer) & Improved (our pipeline) \\
+\midrule
+Architecture & Official Maia-2, random start & Same \\
+Training data & 223,314 positions (2018 example file), 3 epochs & 3.70M positions (2018 file + four 2024 months), 1.64 epochs \\
+Test data & Official test set & Same \\
+Top-1 accuracy (macro over groups) & 17.68\% & \textbf{39.04\%} \\
+Top-3 accuracy (macro) & 35.90\% & 65.47\% \\
+Macro precision / recall & 12.67\% / 6.91\% & 37.29\% / 32.86\% \\
+Macro F1 / weighted F1 & 6.37\% / 14.15\% & 33.36\% / 38.65\% \\
+Cross-entropy (macro) & 3.255 & 2.053 \\
+Calibration error (ECE) & 12.08\% & not stored \\
+Training time & 18.7 min & 27.2 min \\
+Training throughput & about 600 positions/s & \textbf{about 3,700 positions/s} (6.2$\times$) \\
+Inference time (full test pass) & same architecture, not re-measured & 0.38 min \\
+GPU memory during training & not recorded & 2.4 GB \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+The top-1 gain of $+21.36$ points has a 95\% bootstrap interval of $+20.71$ to $+21.91$. Data size and training recipe changed together,
+so this experiment cannot say how much of the gain comes from each.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{confidence.png}\\[2pt]
+{\small Fig.~1. Left: confidence of the fine-tuned model for correct and wrong predictions. Right: calibration; points below the dashed line are over-confident.
+The released checkpoint (ECE 3.05\%) is over-confident; the fine-tuned model (ECE 0.80\%) is close to the diagonal.}
+\end{figure}
+
+\section*{4. Did the improvements address the limitations?}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{2.0cm}Y@{}}
+\toprule
+Limitation & Addressed? & Evidence \\
+\midrule
+L1 Over-confidence & Yes & ECE 3.05\% $\to$ 0.80\% with the same accuracy (Fig.~1). No confidence interval was computed for ECE. \\
+L2 Training cost & Yes & 6.2--6.9$\times$ more training positions per minute than the official trainer on the same GPU type \\
+L3 Weak scratch training & Yes, with a caveat & 17.68\% $\to$ 39.04\% top-1, 6.37\% $\to$ 33.36\% macro-F1; more data and a new recipe at the same time \\
+L4 Unequal rating groups & No & Weakest bands unchanged: 1000--1099 48.11\% $\to$ 48.28\%, 1100--1199 50.18\% $\to$ 50.00\% \\
+L5 Openings & In the application only & The book removes absurd opening moves in play; not evaluated with numbers \\
+L6 Constant learning rate & No accuracy gain & Fine-tuning improved validation cross-entropy only slightly (1.4307 $\to$ 1.4295) and test top-1, F1 and cross-entropy did not change significantly \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Why the fine-tuning did not raise accuracy.} The released checkpoint was trained on 9.15 billion positions; we can add a few million, and our new games are from 2024 while the test games are from 2019.
+Early stopping chose the weights after only 346 steps, so the model barely moved from the checkpoint.
+
+\textbf{Remaining limitations and future work.} One random seed per configuration; short pilot runs; the scratch experiment mixes data and recipe and needs an ablation that trains our recipe on the 223,314 Assignment~2 positions only;
+the opening book should be evaluated on held-out opening positions; inference time was taken from stage timings, not from a dedicated per-position benchmark.
+
+\section*{5. Contribution statement}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}Y@{}}
+\toprule
+Member & Contribution to the lab project \\
+\midrule
+Muhammad Waqas Siddique & Designed and ran the enhanced notebook: data pipeline, pilot runs, fine-tuning, new scratch training, ablations, statistical tests, the chess application and the automatic report \\
+Jawad Mansoor & Checked the run outputs against the notebook, computed precision, recall and F1, built the comparison tables, wrote the limitation analysis and this addendum, organised the repository \\
+Sardar Muhammad Ali Khan & \sardarcontrib \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Use of AI tools.} Claude (Anthropic) was used to write the metric script and to draft the text of this addendum. All numbers were computed from the saved run outputs and checked by the authors.
+
+\section*{6. Where each deliverable is}
+\begin{tabularx}{\textwidth}{@{}p{6.2cm}Y@{}}
+\toprule
+Deliverable (project brief) & Location \\
+\midrule
+1. Original paper and repository & Tang et al., NeurIPS 2024; \url{https://github.com/CSSLab/maia2} (commit 67bee6c) \\
+2. Executed original implementation (Assignment 2) & \texttt{notebooks/maia2\_reproduction.ipynb}, \texttt{results/maia2-results-full/} \\
+3. Limitation and evidence & Section 1 of this addendum \\
+4. Improvement and justification & Section 2; report \S15; notebook \S8.1 \\
+5. Modified code / notebook & \texttt{notebooks/maia2\_enhanced\_project.ipynb} \\
+6. Comparison table & Section 3 (Tables 1 and 2) \\
+7. Graphs, screenshots, logs, outputs & \texttt{results/maia2-enhanced/} (figures, training history, predictions, metrics) \\
+8. Project report & \texttt{docs/report/Maia2\_Enhanced\_Deep\_Learning\_Project\_Report.pdf} and this addendum \\
+9. Contribution statement & Section 5 \\
+10. References & Report \S26 and below \\
+\bottomrule
+\end{tabularx}
+Repository:
+
+\url{https://github.com/Jawadyyy/Maia-2-DL-Project}.
+
+\section*{Additional references}
+\small
+[1] Z. Tang et al., ``Maia-2: A unified model for human-AI alignment in chess,'' NeurIPS 2024.
+[2] C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger, ``On calibration of modern neural networks,'' ICML 2017.
+[3] R. M\"uller, S. Kornblith, G. Hinton, ``When does label smoothing help?,'' NeurIPS 2019.
+[4] Lichess open database, \url{https://database.lichess.org/} (CC0).
+[5] F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' JMLR 12, 2011.
+
+\end{document}
