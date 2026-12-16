@@ -23,12 +23,12 @@ Deep Learning Lab Project, Fall 2026, Air University \quad|\quad Supervisor: Sir
 Jawad Mansoor (232414), Sardar Muhammad Ali Khan (232967), Muhammad Waqas Siddique (232441)\par}
 \vspace{8pt}
 
-This addendum accompanies the 20-page project report and the notebook \texttt{maia2\_enhanced\_project.ipynb}.
-It adds the items of the project brief that the report does not state explicitly: the limitations of Maia-2 with evidence (Activity~1),
+This addendum is a short summary that accompanies the project report (\texttt{docs/report/Maia2\_Enhanced\_Lab\_Project\_Report}) and the notebook \texttt{maia2\_enhanced\_project.ipynb}.
+It collects the main items of the project brief in a few pages: the limitations of Maia-2 with evidence (Activity~1),
 the comparison table in the required format with precision, recall, F1, training and inference time (Activity~5),
 the discussion of whether each limitation was addressed (Activity~6), and the contribution statement (Deliverable~9).
 Every number comes from the saved outputs of the full run of 13 December 2026 (configuration fingerprint \texttt{d7e77c4449}, one NVIDIA T4)
-or from our Assignment~2 outputs; Section~5 uses a second full run of 16 December 2026. Precision, recall and F1 were computed for this addendum from the saved test predictions
+or from our Assignment~2 outputs; Section~5 uses a second full run (December 2026). Precision, recall and F1 were computed for this addendum from the saved test predictions
 by \texttt{addendum\_metrics.py}.
 
 \section*{1. Limitations of Maia-2, with evidence}
@@ -93,7 +93,7 @@ Training time is the wall-clock time on one T4. Inference time is the wall-clock
 Evaluation criterion & Original model (released checkpoint) & Improved model (fine-tuned) \\
 \midrule
 Architecture & Official Maia-2, 23.3M parameters & Same (unchanged) \\
-Training data & Lichess Rapid 2013--2023, 9.15B positions & Same checkpoint + 3.70M new positions \\
+Training data & Lichess Rapid 2013--2023, 9.1B positions & Same checkpoint + 3.70M new positions \\
 Test data & Official test set, 106,740 positions & Same \\
 Top-1 accuracy (macro over groups) & 53.53\% & 53.52\% \\
 Top-3 accuracy (macro) & 81.52\% & 81.51\% \\
@@ -159,11 +159,11 @@ L6 Constant learning rate & No accuracy gain & Fine-tuning improved validation c
 \bottomrule
 \end{tabularx}
 
-\textbf{Why the fine-tuning did not raise accuracy.} The released checkpoint was trained on 9.15 billion positions; we can add a few million, and our new games are from 2024 while the test games are from 2019.
+\textbf{Why the fine-tuning did not raise accuracy.} The released checkpoint was trained on about 9.1 billion positions; we can add a few million, and our new games are from 2024 while the test games are from 2019.
 Early stopping chose the weights after only 346 steps, so the model barely moved from the checkpoint.
 
 \section*{5. Extra experiments and a second full run}
-After the first run we ran the complete notebook a second time on our own Colab account (16 December 2026, one T4, same configuration fingerprint \texttt{d7e77c4449}),
+After the first run we ran the complete notebook a second time on our own Colab account (December 2026, one T4, same configuration fingerprint \texttt{d7e77c4449}),
 with three new experiments appended as Section~16 (\texttt{notebooks/maia2\_enhanced\_project\_v2.ipynb}, executed with all outputs).
 Every stage, including data download, pilots and both trainings, was recomputed from the beginning (113 min, plus 14 min for the new experiments).
 
@@ -243,7 +243,7 @@ Deliverable (project brief) & Location \\
 5. Modified code / notebook & \texttt{notebooks/maia2\_enhanced\_project.ipynb} (first run), \texttt{notebooks/maia2\_enhanced\_project\_v2.ipynb} (second run with Section 16) \\
 6. Comparison table & Section 3 (Tables 1 and 2) and Section 5 (Tables 3 and 4) \\
 7. Graphs, screenshots, logs, outputs & \texttt{results/maia2-enhanced/} (figures, training history, predictions, metrics) \\
-8. Project report & \texttt{docs/report/Maia2\_Enhanced\_Deep\_Learning\_Project\_Report.pdf} and this addendum \\
+8. Project report & \texttt{docs/report/Maia2\_Enhanced\_Lab\_Project\_Report.pdf} and this addendum \\
 9. Contribution statement & Section 6 \\
 10. References & Report \S26 and below \\
 \bottomrule

@@ -1,69 +1,56 @@
-# Reproducing Maia-2 (NeurIPS 2024): human move prediction in chess
+# Maia-2 (NeurIPS 2024): reproduction, journal paper and improved training
 
-CS-444 Deep Learning, Assignment 2, Air University.
-Team: Jawad Mansoor, Muhammad Ali Khan, Waqas Siddique.
+CS-444 Deep Learning, Fall 2026, Air University. Group 8: Jawad Mansoor, Sardar Muhammad Ali Khan, Muhammad Waqas Siddique.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Jawadyyy/Maia-2-DL-Project/blob/main/notebooks/maia2_reproduction.ipynb)
+This repository holds all three parts of our work on *Maia-2: A Unified Model for Human-AI Alignment in Chess* (Tang et al., NeurIPS 2024),
+a model that predicts the move a human chess player of a given rating will play.
 
-We reproduce **Table 1** of *Maia-2: A Unified Model for Human-AI Alignment in Chess* (Tang et al., NeurIPS 2024).
-It reports top-1 accuracy at predicting the move a human plays, for three skill groups: Skilled < 1600, Advanced 1600–1999 and Master ≥ 2000.
-We also **train Maia-2 from scratch** with the official training code on the officially released example games, and add a skill-blind analysis.
+| Part | What | Main files |
+|---|---|---|
+| Assignment 2 | Reproduction of Table 1 of the paper and training from scratch with the official code | `notebooks/maia2_reproduction.ipynb`, `results/maia2-results-full/`, `docs/report/Maia2_Reproduction_Report.pdf` |
+| Assignment 3 | Short paper on the reproduction, submitted to IEEE Transactions on Games | `manuscript/` |
+| Lab project | Limitations of Maia-2 and an improved training recipe, compared with the original model | `notebooks/maia2_enhanced_project*.ipynb`, `results/maia2-enhanced/`, `docs/report/Maia2_Enhanced_Lab_Project_Report.pdf` |
 
 | | |
 |---|---|
-| Paper | https://openreview.net/forum?id=XWlkhRn14K · https://arxiv.org/abs/2409.20553 (DOI 10.48550/arXiv.2409.20553) · local copy in [`paper/`](paper/) |
+| Paper | https://openreview.net/forum?id=XWlkhRn14K · https://arxiv.org/abs/2409.20553 · local copy in [`paper/`](paper/) |
 | Official code | https://github.com/CSSLab/maia2 (MIT), commit `67bee6ce7e2f264344fe6d2026a2e18c76a82efa` |
-| Data | Lichess rated Rapid games (https://database.lichess.org/), through the official `maia2.dataset` loaders: the Maia Testset (106,740 positions) and an example training PGN (28,196 games, of which about 4,000 are rated Rapid) |
-| Model | ResNet CNN board encoder + skill-aware attention + policy / auxiliary / value heads (23.3M parameters) |
-| Main metric | Top-1 move accuracy, averaged over the 3 skill groups (paper: **53.25%**) |
+| Data | Lichess rated Rapid games (https://database.lichess.org/, CC0) and the official Maia test set (106,740 positions) |
 
 ## Repository structure
 
 ```
-paper/        the original research paper (PDF)
-notebooks/    maia2_reproduction.ipynb, the whole experiment (run on Google Colab)
-results/      result tables, figures and logs from the Colab run (see results/README.md)
-docs/report/  the assignment report (.docx and the submitted .pdf)
-docs/screenshots/  screenshots of the notebook running (execution evidence)
-references.bib     citations for the paper, code and data
+paper/                       the original research paper (PDF)
+notebooks/
+  maia2_reproduction.ipynb             Assignment 2, full run (executed)
+  maia2_reproduction_smoke_run.ipynb   Assignment 2, pipeline check (executed)
+  maia2_enhanced_project.ipynb         lab project, first full run (executed)
+  maia2_enhanced_project_v2.ipynb      lab project, second full run with the extra experiments of Section 16 (executed)
+results/
+  maia2-results-full/        Assignment 2 outputs (tables, predictions, training log, figures)
+  smoke_test/                Assignment 2 pipeline-check outputs (not reported results)
+  maia2-enhanced/            lab project outputs of the first run (metrics, predictions, statistics, figures)
+    run2/                    metrics of the second run, including extra_experiments.json (Experiments 7-9)
+    addendum/                source of the project addendum: LaTeX and the precision/recall/F1 script
+docs/
+  report/                    Assignment 2 report, lab project report (.docx + .pdf) and the project addendum
+  screenshots/               Assignment 2 execution screenshots
+manuscript/                  Assignment 3: paper source, figures, submitted files, submission evidence
+models/                      trained weights (*.pt, local only, not in git: too large for GitHub)
+references.bib               citations for the paper, code and data
 ```
 
-## How to run (Google Colab)
+The trained models (`best_model.pt`, `final_model.pt`, `scratch_model.pt`) are also in the Google Drive folder `Maia2_Enhanced/results/maia2-enhanced/`.
 
-1. Click **Open in Colab** above, then choose **Runtime → Change runtime type → T4 GPU**.
-2. Leave `SMOKE_TEST = True` and select **Runtime → Run all** (about 10 minutes). This checks the whole pipeline.
-3. Set `SMOKE_TEST = False` and select **Run all** again for the real experiment.
-4. Outputs are saved to Google Drive under `MyDrive/maia2-reproduction/full/`. Copy them into `results/` as described in [`results/README.md`](results/README.md).
+## How to run (Google Colab, T4 GPU)
+
+- **Assignment 2:** open `notebooks/maia2_reproduction.ipynb`, leave `SMOKE_TEST = True` for a 10-minute check, then set it to `False` for the full run.
+- **Lab project:** open `notebooks/maia2_enhanced_project_v2.ipynb` and select **Runtime → Run all** (about 2 hours). Every finished stage is saved
+  to Google Drive (`MyDrive/Maia2_Enhanced/`), so an interrupted run continues where it stopped.
 
 No accounts or tokens are needed.
 
-## Deviations from the paper
-
-| | Paper | Ours | Why |
-|---|---|---|---|
-| Table 1 evaluation | released Maia-2 Rapid model, Maia Testset | the same checkpoint and test set (group sizes match exactly: 56,812 / 41,747 / 8,181) | none |
-| Training data | 169M games / 9.1B positions | about 4,000 rated Rapid games from the official example file | compute: the paper trained for 13 days on 2× A100 |
-| Batch size | 8192 | 2048 | T4 memory (16 GB) |
-| Balancing cap | 20 games per rating pair per chunk | off (all games kept) | the cap is designed for monthly files with millions of games |
-| Software | torch 2.8 (package pin) | Colab's preinstalled torch (recorded in `environment.json`) | Colab compatibility |
-
-## Still to add
-
-- [ ] Run the notebook on Colab with `SMOKE_TEST = False`
-- [ ] Copy the Colab outputs into `results/` (see `results/README.md`)
-- [ ] Screenshots of the run into `docs/screenshots/` (list below)
-- [ ] Final report into `docs/report/` (`.docx` + submitted `.pdf`)
-
-**Screenshots to take** (unedited, while the cells run):
-1. `01_environment.png`: environment cell output (GPU, versions) and `nvidia-smi`
-2. `02_dataset.png`: test set group sizes matching the paper, and the train data audit
-3. `03_table1.png`: the reproduced Table 1 output
-4. `04_training.png`: the training log, including the final `exit code 0` line
-5. `05_epochs.png`: the own-training accuracy per epoch
-6. `06_comparison.png`: the final comparison table with Δ vs the paper
-7. `07_figures.png`: the figures
-8. `08_repo.png`: this GitHub repository page
-
 ## Note on the paper PDF
 
-`paper/` holds a copy for the team's convenience. arXiv distributes the paper under its non-exclusive licence, which does not explicitly allow redistribution, so keep this repository private, or remove the PDF and link to arXiv if you make it public.
+`paper/` holds a copy for the team's convenience. arXiv distributes the paper under its non-exclusive licence, which does not explicitly
+allow redistribution, so keep this repository private, or remove the PDF and link to arXiv if you make it public.

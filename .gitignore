@@ -12,6 +12,6 @@ code_results/
 *.zip
 ~$*
 
-# Drive download of the enhanced run (1.8 GB, model weights)
+# trained weights (models/, ~90 MB each) and Drive downloads stay local
 download/
 *.pt

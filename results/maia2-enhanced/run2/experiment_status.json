@@ -1,0 +1,142 @@
+{
+  "Data cleaning and encoding": {
+    "status": "completed",
+    "minutes": 24.01,
+    "note": ""
+  },
+  "Encoding check against official code": {
+    "status": "completed",
+    "minutes": 0.02,
+    "note": ""
+  },
+  "Example PGN provenance audit": {
+    "status": "completed",
+    "minutes": 0.03,
+    "note": ""
+  },
+  "Encode the official test set": {
+    "status": "completed",
+    "minutes": 0.41,
+    "note": ""
+  },
+  "Experiment 1: baseline on the test set": {
+    "status": "completed",
+    "minutes": 0.34,
+    "note": ""
+  },
+  "Check against official inference code": {
+    "status": "completed",
+    "minutes": 0.03,
+    "note": ""
+  },
+  "Comparison with Assignment 2 predictions": {
+    "status": "completed",
+    "minutes": 0.02,
+    "note": ""
+  },
+  "Load Assignment 2 scratch predictions": {
+    "status": "completed",
+    "minutes": 0.01,
+    "note": ""
+  },
+  "Experiment 2a: pilot runs": {
+    "status": "completed",
+    "minutes": 12.16,
+    "note": ""
+  },
+  "Experiment 2b: enhanced fine-tuning": {
+    "status": "completed",
+    "minutes": 42.24,
+    "note": ""
+  },
+  "Experiment 2c: new scratch training": {
+    "status": "completed",
+    "minutes": 28.1,
+    "note": ""
+  },
+  "Experiment 3: enhanced model on the test set": {
+    "status": "completed",
+    "minutes": 0.38,
+    "note": ""
+  },
+  "Ablation A: official checkpoint, skill-blind": {
+    "status": "completed",
+    "minutes": 0.39,
+    "note": ""
+  },
+  "Ablation A: enhanced model, skill-blind": {
+    "status": "completed",
+    "minutes": 0.38,
+    "note": ""
+  },
+  "Ablation D: new scratch model on the test set": {
+    "status": "completed",
+    "minutes": 0.39,
+    "note": ""
+  },
+  "Ablation C: wrong-rating matrix": {
+    "status": "completed",
+    "minutes": 0.46,
+    "note": ""
+  },
+  "Experiment 4: statistical tests": {
+    "status": "completed",
+    "minutes": 0.02,
+    "note": ""
+  },
+  "Opening book from training games": {
+    "status": "completed",
+    "minutes": 1.15,
+    "note": ""
+  },
+  "Optional: find Stockfish": {
+    "status": "completed",
+    "minutes": 0.22,
+    "note": ""
+  },
+  "Chess application: rule and legality tests": {
+    "status": "completed",
+    "minutes": 0.01,
+    "note": ""
+  },
+  "Find rating-sensitive positions": {
+    "status": "completed",
+    "minutes": 0.02,
+    "note": ""
+  },
+  "Experiment 6: chess application": {
+    "status": "completed",
+    "minutes": 0.03,
+    "note": ""
+  },
+  "PDF report": {
+    "status": "completed",
+    "minutes": 0.11,
+    "note": ""
+  },
+  "Experiment 7: temperature scaling": {
+    "status": "completed",
+    "minutes": 1.36,
+    "note": ""
+  },
+  "Experiment 8: our recipe on the Assignment 2 data": {
+    "status": "completed",
+    "minutes": 5.23,
+    "note": ""
+  },
+  "Experiment 8b: recipe-on-A2-data model on the test set": {
+    "status": "completed",
+    "minutes": 0.43,
+    "note": ""
+  },
+  "Experiment 9: fine-tuning for players below 1200": {
+    "status": "completed",
+    "minutes": 7.53,
+    "note": ""
+  },
+  "Experiment 9b: weak-player model on the test set": {
+    "status": "completed",
+    "minutes": 0.38,
+    "note": ""
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "temperature_scaling": {
+    "official | original": {
+      "model": "Official checkpoint",
+      "calibration": "original",
+      "temperature": 1.0,
+      "top1_macro": 53.52641770602486,
+      "nll_macro": 1.4134312868118286,
+      "ece": 3.052820558123136,
+      "ece_ci95": [
+        2.742682520902719,
+        3.3606411097480127
+      ]
+    },
+    "official | temperature-scaled": {
+      "model": "Official checkpoint",
+      "calibration": "temperature-scaled",
+      "temperature": 1.07,
+      "top1_macro": 53.52641770602486,
+      "nll_macro": 1.410407543182373,
+      "ece": 1.0490304262146803,
+      "ece_ci95": [
+        0.8454375406254994,
+        1.3850861268191899
+      ]
+    },
+    "enhanced | original": {
+      "model": "Enhanced (fine-tuned)",
+      "calibration": "original",
+      "temperature": 1.0,
+      "top1_macro": 53.51520749230388,
+      "nll_macro": 1.4110870361328125,
+      "ece": 0.8143092176276846,
+      "ece_ci95": [
+        0.6354859061671391,
+        1.162777825222945
+      ]
+    },
+    "enhanced | temperature-scaled": {
+      "model": "Enhanced (fine-tuned)",
+      "calibration": "temperature-scaled",
+      "temperature": 0.95,
+      "top1_macro": 53.51520749230388,
+      "nll_macro": 1.4090620279312134,
+      "ece": 1.0043381938614133,
+      "ece_ci95": [
+        0.8105615955631142,
+        1.3349757207660295
+      ]
+    },
+    "difference: official temperature-scaled - enhanced original": {
+      "ece_difference_pp": 0.2141983181213803,
+      "ci95": [
+        -0.20090978881835703,
+        0.6341275238105323
+      ]
+    },
+    "difference: enhanced temperature-scaled - enhanced original": {
+      "ece_difference_pp": 0.17471730155414122,
+      "ci95": [
+        -0.32275165425580193,
+        0.653157867885325
+      ]
+    },
+    "difference: official temperature-scaled - official original": {
+      "ece_difference_pp": -1.9597975252538844,
+      "ci95": [
+        -2.210970198100326,
+        -1.664132874894493
+      ]
+    }
+  },
+  "recipe_on_a2_data": {
+    "training": {
+      "name": "scratch_a2data",
+      "hp": {
+        "lr": 0.0005,
+        "backbone_lr_mult": 1.0,
+        "weight_decay": 0.01,
+        "label_smoothing": 0.0,
+        "balance": true,
+        "batch": 1024,
+        "warmup": 0.08,
+        "ema_decay": 0.999,
+        "freeze_bn": false,
+        "patience": 6,
+        "evals": 20,
+        "seed": 42
+      },
+      "steps": 653,
+      "planned_steps": 653,
+      "epochs": 3.0092165898617513,
+      "positions_seen": 668672,
+      "minutes": 5.209264894326528,
+      "steps_per_second": 2.0892263215845484,
+      "stop_reason": "all planned steps done",
+      "best_step": 653,
+      "best_val_nll": 2.8615665435791016,
+      "start_val_nll": 3.3771543502807617,
+      "gradient_accumulation_parts": 1,
+      "gpu_memory_gb": 2.36035584,
+      "loaded": false
+    },
+    "test": {
+      "groups": {
+        "Skilled": {
+          "n": 56812,
+          "top1": 24.125185012817383,
+          "top1_ci95": [
+            23.775129318237305,
+            24.478740692138672
+          ],
+          "top3": 45.13835144042969,
+          "top5": 56.005775451660156,
+          "nll": 2.829636573791504,
+          "perplexity": 16.939302444458008
+        },
+        "Advanced": {
+          "n": 41747,
+          "top1": 22.80643081665039,
+          "top1_ci95": [
+            22.406452178955078,
+            23.211410522460938
+          ],
+          "top3": 43.91453170776367,
+          "top5": 55.29259490966797,
+          "nll": 2.8643884658813477,
+          "perplexity": 17.5383243560791
+        },
+        "Master": {
+          "n": 8181,
+          "top1": 22.54003143310547,
+          "top1_ci95": [
+            21.647598266601562,
+            23.458240509033203
+          ],
+          "top3": 42.62314987182617,
+          "top5": 53.52646255493164,
+          "nll": 2.911349058151245,
+          "perplexity": 18.38157844543457
+        }
+      },
+      "macro_top1": 23.157217025756836,
+      "macro_top3": 43.89201354980469,
+      "macro_top5": 54.94160842895508,
+      "macro_nll": 2.8684580326080322,
+      "macro_perplexity": 17.61973508199056,
+      "n": 106740,
+      "micro_top1": 23.4879150390625,
+      "micro_top1_ci95": [
+        23.23455810546875,
+        23.743183135986328
+      ],
+      "micro_top3": 44.46692657470703,
+      "micro_top5": 55.53681945800781,
+      "micro_nll": 2.8494911193847656,
+      "micro_perplexity": 17.278987884521484
+    },
+    "paired": [
+      {
+        "question": "Recipe effect (same Assignment 2 data)",
+        "new": "Scratch, our recipe on A2 data",
+        "reference": "Scratch, Assignment 2",
+        "scope": "Macro",
+        "n": 106740,
+        "difference_pp": 5.474634995657059,
+        "ci_low": 5.03411570388927,
+        "ci_high": 5.895007070710486,
+        "nll_difference": -0.38635698612243813,
+        "nll_ci_low": -0.39702032192862613,
+        "nll_ci_high": -0.3760477001587627,
+        "only_new_correct": null,
+        "only_reference_correct": null,
+        "mcnemar_p": null,
+        "cohens_g": null,
+        "odds_ratio": null,
+        "detectable_pp": null
+      },
+      {
+        "question": "Recipe effect (same Assignment 2 data)",
+        "new": "Scratch, our recipe on A2 data",
+        "reference": "Scratch, Assignment 2",
+        "scope": "All",
+        "n": 106740,
+        "difference_pp": 5.648304290800075,
+        "ci_low": 5.381813733780024,
+        "ci_high": 5.908119925876089,
+        "nll_difference": -0.39610616986941416,
+        "nll_ci_low": -0.4040426868248737,
+        "nll_ci_high": -0.38814680445046057,
+        "only_new_correct": 12336.0,
+        "only_reference_correct": 6307.0,
+        "mcnemar_p": 0.0,
+        "cohens_g": 0.16169607895724936,
+        "odds_ratio": 1.9559219914380848,
+        "detectable_pp": 0.35816960887347854
+      },
+      {
+        "question": "Recipe effect (same Assignment 2 data)",
+        "new": "Scratch, our recipe on A2 data",
+        "reference": "Scratch, Assignment 2",
+        "scope": "Skilled",
+        "n": 56812,
+        "difference_pp": 5.891360980074632,
+        "ci_low": 5.532087767310471,
+        "ci_high": 6.271733929370594,
+        "nll_difference": -0.4033738241745271,
+        "nll_ci_low": -0.4148711574175688,
+        "nll_ci_high": -0.3921154186711388,
+        "only_new_correct": 6684.0,
+        "only_reference_correct": 3337.0,
+        "mcnemar_p": 1.1304245062584357e-249,
+        "cohens_g": 0.16699930146691944,
+        "odds_ratio": 2.0029967036260112,
+        "detectable_pp": 0.4933708473770596
+      },
+      {
+        "question": "Recipe effect (same Assignment 2 data)",
+        "new": "Scratch, our recipe on A2 data",
+        "reference": "Scratch, Assignment 2",
+        "scope": "Advanced",
+        "n": 41747,
+        "difference_pp": 5.423144178024768,
+        "ci_low": 5.005513467525341,
+        "ci_high": 5.8243871707413915,
+        "nll_difference": -0.3927051366867319,
+        "nll_ci_low": -0.4057205568647769,
+        "nll_ci_high": -0.38031873043429154,
+        "only_new_correct": 4750.0,
+        "only_reference_correct": 2486.0,
+        "mcnemar_p": 1.5312636123748511e-158,
+        "cohens_g": 0.15644002211166386,
+        "odds_ratio": 1.9106999195494772,
+        "detectable_pp": 0.5705346673129361
+      },
+      {
+        "question": "Recipe effect (same Assignment 2 data)",
+        "new": "Scratch, our recipe on A2 data",
+        "reference": "Scratch, Assignment 2",
+        "scope": "Master",
+        "n": 8181,
+        "difference_pp": 5.109399828871776,
+        "ci_low": 3.879927053003976,
+        "ci_high": 6.237491564938007,
+        "nll_difference": -0.36299199750605543,
+        "nll_ci_low": -0.3891971650820428,
+        "nll_ci_high": -0.3373095402407349,
+        "only_new_correct": 902.0,
+        "only_reference_correct": 484.0,
+        "mcnemar_p": 1.510744944260478e-29,
+        "cohens_g": 0.1507936507936508,
+        "odds_ratio": 1.8636363636363635,
+        "detectable_pp": 1.2741872463796993
+      },
+      {
+        "question": "Data effect (same recipe)",
+        "new": "Scratch, new recipe",
+        "reference": "Scratch, our recipe on A2 data",
+        "scope": "Macro",
+        "n": 106740,
+        "difference_pp": 16.144107818603516,
+        "ci_low": 15.663262005286008,
+        "ci_high": 16.625453304544465,
+        "nll_difference": -0.8328700661659241,
+        "nll_ci_low": -0.8473098767275473,
+        "nll_ci_high": -0.8169487471704333,
+        "only_new_correct": null,
+        "only_reference_correct": null,
+        "mcnemar_p": null,
+        "cohens_g": null,
+        "odds_ratio": null,
+        "detectable_pp": null
+      },
+      {
+        "question": "Data effect (same recipe)",
+        "new": "Scratch, new recipe",
+        "reference": "Scratch, our recipe on A2 data",
+        "scope": "All",
+        "n": 106740,
+        "difference_pp": 16.502716064453125,
+        "ci_low": 16.15451990668696,
+        "ci_high": 16.84558169504395,
+        "nll_difference": -0.8328953385353088,
+        "nll_ci_low": -0.842813714775547,
+        "nll_ci_high": -0.8226943296268756,
+        "only_new_correct": 23983.0,
+        "only_reference_correct": 6368.0,
+        "mcnemar_p": 0.0,
+        "cohens_g": 0.2901881321867483,
+        "odds_ratio": 3.7661746231155777,
+        "detectable_pp": 0.45700119451101556
+      },
+      {
+        "question": "Data effect (same recipe)",
+        "new": "Scratch, new recipe",
+        "reference": "Scratch, our recipe on A2 data",
+        "scope": "Skilled",
+        "n": 56812,
+        "difference_pp": 16.376821517944336,
+        "ci_low": 15.894742924988774,
+        "ci_high": 16.842623828169458,
+        "nll_difference": -0.8215754628181458,
+        "nll_ci_low": -0.8355127785970743,
+        "nll_ci_high": -0.8074857970987743,
+        "only_new_correct": 12799.0,
+        "only_reference_correct": 3495.0,
+        "mcnemar_p": 0.0,
+        "cohens_g": 0.28550386645390946,
+        "odds_ratio": 3.6620886981402,
+        "detectable_pp": 0.6291175622068204
+      },
+      {
+        "question": "Data effect (same recipe)",
+        "new": "Scratch, new recipe",
+        "reference": "Scratch, our recipe on A2 data",
+        "scope": "Advanced",
+        "n": 41747,
+        "difference_pp": 16.947324752807617,
+        "ci_low": 16.40159377933884,
+        "ci_high": 17.45781268499382,
+        "nll_difference": -0.8493145704269409,
+        "nll_ci_low": -0.8642033918048821,
+        "nll_ci_high": -0.8329378881535565,
+        "only_new_correct": 9482.0,
+        "only_reference_correct": 2407.0,
+        "mcnemar_p": 0.0,
+        "cohens_g": 0.29754394818740015,
+        "odds_ratio": 3.9393435812214377,
+        "detectable_pp": 0.731316585628881
+      },
+      {
+        "question": "Data effect (same recipe)",
+        "new": "Scratch, new recipe",
+        "reference": "Scratch, our recipe on A2 data",
+        "scope": "Master",
+        "n": 8181,
+        "difference_pp": 15.108177185058594,
+        "ci_low": 13.811309720901916,
+        "ci_high": 16.37799134224152,
+        "nll_difference": -0.8277201056480408,
+        "nll_ci_low": -0.866043314364859,
+        "nll_ci_high": -0.7843237193605906,
+        "only_new_correct": 1702.0,
+        "only_reference_correct": 466.0,
+        "mcnemar_p": 1.384760474425667e-164,
+        "cohens_g": 0.2850553505535055,
+        "odds_ratio": 3.652360515021459,
+        "detectable_pp": 1.593607179323011
+      }
+    ]
+  },
+  "weak_player_finetune": {
+    "training": {
+      "name": "weakplayers",
+      "hp": {
+        "lr": 3e-05,
+        "backbone_lr_mult": 0.3,
+        "weight_decay": 0.01,
+        "label_smoothing": 0.05,
+        "balance": false,
+        "batch": 2048,
+        "warmup": 0.05,
+        "ema_decay": 0.999,
+        "freeze_bn": true,
+        "patience": 6,
+        "evals": 20,
+        "seed": 42
+      },
+      "steps": 819,
+      "planned_steps": 1277,
+      "epochs": 2.757575757575758,
+      "positions_seen": 1677312,
+      "minutes": 7.510593708356222,
+      "steps_per_second": 1.8174328861396307,
+      "stop_reason": "early stopping",
+      "best_step": 126,
+      "best_val_nll": 1.5891928672790527,
+      "start_val_nll": 1.5946522951126099,
+      "gradient_accumulation_parts": 1,
+      "gpu_memory_gb": 4.074134016,
+      "loaded": false
+    },
+    "test": {
+      "groups": {
+        "Skilled": {
+          "n": 56812,
+          "top1": 52.11574935913086,
+          "top1_ci95": [
+            51.70484161376953,
+            52.526371002197266
+          ],
+          "top3": 79.88629150390625,
+          "top5": 89.0533676147461,
+          "nll": 1.4778645038604736,
+          "perplexity": 4.383574485778809
+        },
+        "Advanced": {
+          "n": 41747,
+          "top1": 54.291324615478516,
+          "top1_ci95": [
+            53.81309509277344,
+            54.76877212524414
+          ],
+          "top3": 82.185546875,
+          "top5": 90.737060546875,
+          "nll": 1.3826408386230469,
+          "perplexity": 3.98541259765625
+        },
+        "Master": {
+          "n": 8181,
+          "top1": 54.186527252197266,
+          "top1_ci95": [
+            53.10515213012695,
+            55.263973236083984
+          ],
+          "top3": 82.41046142578125,
+          "top5": 91.23579406738281,
+          "nll": 1.369343638420105,
+          "perplexity": 3.9327685832977295
+        }
+      },
+      "macro_top1": 53.53120040893555,
+      "macro_top3": 81.49410247802734,
+      "macro_top5": 90.34207916259766,
+      "macro_nll": 1.4099496603012085,
+      "macro_perplexity": 4.100585222244263,
+      "n": 106740,
+      "micro_top1": 53.12535095214844,
+      "micro_top1_ci95": [
+        52.82587432861328,
+        53.42460250854492
+      ],
+      "micro_top3": 80.97901153564453,
+      "micro_top5": 89.87914276123047,
+      "micro_nll": 1.4323042631149292,
+      "micro_perplexity": 4.1883392333984375
+    },
+    "by_rating": [
+      {
+        "players": "below 1200",
+        "n": 14543,
+        "reference": 49.11641311645508,
+        "new": 49.19892883300781,
+        "difference_pp": 0.08251392096281052,
+        "ci_low": -0.1501158417871263,
+        "ci_high": 0.2919247992045443,
+        "mcnemar_p": 0.5183874246275887
+      },
+      {
+        "players": "1200-1999",
+        "n": 84016,
+        "reference": 53.69572448730469,
+        "new": 53.70167541503906,
+        "difference_pp": 0.005951247178018093,
+        "ci_low": -0.09006306438224276,
+        "ci_high": 0.10366001055148857,
+        "mcnemar_p": 0.9215367704493175
+      },
+      {
+        "players": "2000 and above",
+        "n": 8181,
+        "reference": 54.162086486816406,
+        "new": 54.186527252197266,
+        "difference_pp": 0.024446889758110046,
+        "ci_low": -0.251866344706171,
+        "ci_high": 0.3142214683999092,
+        "mcnemar_p": 0.9377905864446681
+      },
+      {
+        "players": "all",
+        "n": 106740,
+        "reference": 53.1075553894043,
+        "new": 53.12535095214844,
+        "difference_pp": 0.017800262197852135,
+        "ci_low": -0.0662310017907322,
+        "ci_high": 0.10159849515442737,
+        "mcnemar_p": 0.694689720947158
+      }
+    ]
+  }
+}
